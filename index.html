@@ -2,191 +2,198 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gorigo – milk, bakery & food delivery</title>
-<meta name="claude:search" content="A food and grocery delivery storefront like Foodpanda, with fresh milk sold from own stock and bike-rider delivery. Browse in Hindi, Urdu or English; ordering needs a phone number, Gmail and PIN. Green and saffron look.">
+<title>Gorigo – restaurants, dairy, bakery & mart delivery</title>
+<meta name="claude:search" content="A Foodpanda-style delivery storefront for Karachi with separate Restaurants, Dairy, Bakery and Mart sections, a gorilla mascot, English and Urdu, phone-code sign in, address form and payment steps. Emerald green with saffron accents.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <style>
-:root{--bg:#EEF4F0;--card:#fff;--ink:#0B5D46;--mut:#5B7570;--acc:#F2A900;--acc-ink:#2A1E00;--line:#D5E2DB;--err:#B3261E;
+:root{--bg:#FBF6EC;--card:#fff;--ink:#123B30;--mut:#667A72;--g1:#0B5D46;--g2:#14A37F;--acc:#FF8A1F;--line:#EADFCB;--err:#B3261E;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1D1B;--card:#14302C;--ink:#E6F2EE;--mut:#92B0A9;--line:#24433E;--err:#FF8A80}}
-:root[data-theme="dark"]{--bg:#0C1D1B;--card:#14302C;--ink:#E6F2EE;--mut:#92B0A9;--line:#24433E;--err:#FF8A80}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1B17;--card:#162A24;--ink:#EAF4EF;--mut:#94B0A6;--line:#26413A;--err:#FF8A80}}
+:root[data-theme="dark"]{--bg:#0E1B17;--card:#162A24;--ink:#EAF4EF;--mut:#94B0A6;--line:#26413A;--err:#FF8A80}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;font-size:16px;line-height:1.4}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;font-size:16px;line-height:1.35}
 [dir=rtl] body{font-family:"Noto Nastaliq Urdu","Baloo 2",serif;line-height:1.9}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{background:#0B5D46;color:#fff;padding:14px 16px 18px}
-:root:not([data-theme="light"]) header{}
+.hd{background:linear-gradient(160deg,var(--g1),#0E7A5C 55%,var(--g2));color:#fff;padding:14px 16px 56px;border-radius:0 0 30px 30px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:28px;letter-spacing:-.5px}.brand svg{width:48px;height:48px;flex:none}
-.lang button{background:transparent;border:1px solid #ffffff66;color:#fff;border-radius:20px;padding:2px 10px;margin-inline-start:4px;font-size:14px}
-.lang button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-h1{font-size:26px;line-height:1.15;margin:14px 0 4px;font-weight:700}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:28px;letter-spacing:-.5px}
+.brand svg{width:48px;height:48px;flex:none}
+.lang button{background:transparent;border:1px solid #ffffff77;color:#fff;border-radius:20px;padding:2px 12px;margin-inline-start:4px;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--acc);color:#2A1400;border-color:var(--acc)}
+h1{font-size:26px;line-height:1.15;margin:16px 0 4px;font-weight:800}
 [dir=rtl] h1{line-height:1.7}
-.sub{margin:0;opacity:.85;font-size:15px}
-.who{margin-top:10px;font-size:14px;opacity:.9}
-main{max-width:720px;margin:0 auto;padding:12px 16px 110px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
-.chips button{flex:none;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px 18px;min-width:92px}.ic{font-size:32px;line-height:1.2}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
-.p .e{font-size:44px;line-height:1.1}
-.p b{font-weight:700}
+.sub{margin:0;opacity:.9;font-size:15px}
+.locb{margin-top:12px;background:#ffffff26;border:1px solid #ffffff55;color:#fff;border-radius:20px;padding:3px 14px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand svg{cursor:pointer}.brand svg:active{animation:hop .4s}@keyframes hop{40%{transform:translateY(-8px) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.brand svg:active{animation:none}}
+.sr{margin:-28px 16px 0;position:relative;max-width:720px}
+.sr input{width:100%;padding:13px 18px;border-radius:18px;border:0;background:var(--card);box-shadow:0 8px 24px #0b5d4633}
+main{max-width:720px;margin:0 auto;padding-bottom:110px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:18px 12px 6px}
+.tl{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.tl i{font-style:normal;width:66px;height:66px;border-radius:22px;display:grid;place-items:center;font-size:34px;box-shadow:0 6px 14px #0000001a;transition:transform .15s}
+.tl[aria-pressed=true] i{outline:3px solid var(--acc);transform:translateY(-3px)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:10px 16px 2px}
+.sec h2{margin:0;font-size:21px}
+.more{background:none;border:0;color:var(--g2);font-weight:700}
+.row{display:flex;gap:12px;overflow-x:auto;padding:6px 16px 14px;scroll-snap-type:x mandatory}
+.row .c{flex:0 0 164px;scroll-snap-align:start}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:10px 16px}
+.c{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 3px 12px #0000000d}
+.im{position:relative;height:108px;display:grid;place-items:center;font-size:56px}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bd{position:absolute;top:8px;inset-inline-start:8px;background:var(--acc);color:#2A1400;font-size:11px;font-weight:800;border-radius:10px;padding:0 8px;line-height:1.5}
+.cb{padding:10px 12px 12px}
+.cb b{display:block;font-size:15px;line-height:1.25}
 .tag{font-size:12px;color:var(--mut)}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-select{font:inherit;padding:2px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.add{background:var(--acc);color:var(--acc-ink);border:0;border-radius:10px;padding:2px 14px;font-weight:700}
-.bar{position:fixed;inset-inline:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
-.bar button{width:100%;max-width:720px;display:block;margin:0 auto;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:10px;font-weight:700}
-.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:5}
-.sheet.on{display:flex}
-.panel{background:var(--card);width:100%;max-width:720px;max-height:85%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
-.panel h2{margin:0 0 10px;font-size:22px}
-.line{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);gap:8px}
-.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent}
-.q span{display:inline-block;min-width:24px;text-align:center}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+.ft small{color:var(--mut)}
+select{padding:2px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.add{background:var(--acc);color:#2A1400;border:0;border-radius:12px;padding:3px 14px;font-weight:800}
+.bar{position:fixed;inset-inline:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 40%)}
+.bar button{width:100%;max-width:720px;display:block;margin:0 auto;background:var(--g1);color:#fff;border:0;border-radius:16px;padding:12px;font-weight:800;box-shadow:0 8px 20px #0b5d4655}
+.sh{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sh.on{display:flex}
+.pn{background:var(--card);width:100%;max-width:720px;max-height:88%;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.pn h2{margin:0 0 8px;font-size:22px}
+.ln{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);gap:8px}
+.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent}
+.q span{display:inline-block;min-width:26px;text-align:center}
 label{display:block;margin-top:10px;font-weight:700;font-size:14px}
-input{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-top:2px}
+.pn input[type=text],.pn input:not([type]),.pn input[type=tel],.pn input[type=email],.pn input[type=password]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:2px}
 .err{color:var(--err);font-size:14px;min-height:20px;margin:6px 0 0}
-.cta{width:100%;margin-top:12px;background:var(--acc);color:var(--acc-ink);border:0;border-radius:12px;padding:10px;font-weight:800}
+.cta{width:100%;margin-top:12px;background:var(--acc);color:#2A1400;border:0;border-radius:14px;padding:11px;font-weight:800}
 .ghost{background:transparent;border:0;color:var(--mut);width:100%;margin-top:4px}
 </style>
 </head>
 <body>
-<header>
+<header class="hd">
  <div class="top"><div class="brand"><svg viewBox="70 20 240 240" role="img" aria-label="Gorigo"><circle cx="190" cy="140" r="120" fill="#12805F"/><circle cx="116" cy="158" r="19" fill="#23272B"/><circle cx="264" cy="158" r="19" fill="#23272B"/><circle cx="116" cy="158" r="9" fill="#8A6B58"/><circle cx="264" cy="158" r="9" fill="#8A6B58"/><ellipse cx="190" cy="152" rx="76" ry="72" fill="#2B2F33"/><ellipse cx="190" cy="170" rx="56" ry="48" fill="#8A6B58"/><ellipse cx="190" cy="136" rx="54" ry="10" fill="#1C1F22"/><circle cx="168" cy="150" r="9" fill="#fff"/><circle cx="212" cy="150" r="9" fill="#fff"/><circle cx="170" cy="151" r="4.5" fill="#1C1F22"/><circle cx="210" cy="151" r="4.5" fill="#1C1F22"/><ellipse cx="190" cy="188" rx="38" ry="27" fill="#B08F78"/><ellipse cx="181" cy="177" rx="4.5" ry="6.5" fill="#1C1F22"/><ellipse cx="199" cy="177" rx="4.5" ry="6.5" fill="#1C1F22"/><path d="M164 197 Q190 218 216 197" fill="none" stroke="#1C1F22" stroke-width="4" stroke-linecap="round"/><ellipse cx="190" cy="207" rx="9" ry="4" fill="#E0706A"/><path d="M118 122 Q118 52 190 52 Q262 52 262 122 Z" fill="#F2A900"/><rect x="168" y="58" width="9" height="42" rx="4" fill="#D18F00"/><rect x="186" y="56" width="9" height="44" rx="4" fill="#D18F00"/><rect x="204" y="58" width="9" height="42" rx="4" fill="#D18F00"/><rect x="108" y="116" width="164" height="12" rx="6" fill="#D18F00"/><path d="M124 128 Q112 176 142 214" fill="none" stroke="#1C1F22" stroke-width="4" stroke-linecap="round"/><path d="M256 128 Q268 176 238 214" fill="none" stroke="#1C1F22" stroke-width="4" stroke-linecap="round"/></svg>Gorigo</div><div class="lang" id="lang"></div></div>
- <h1 id="h1"></h1><p class="sub" id="sub"></p><div class="who" id="who"></div>
+ <h1 id="h1"></h1><p class="sub" id="sub"></p>
+ <button class="locb" id="locb" onclick="fromCheckout=false;locUI()"></button>
 </header>
-<main><div class="chips" id="chips"></div><div class="grid" id="grid"></div></main>
-<div class="bar"><button id="cartBtn"></button></div>
-<div class="sheet" id="cartSheet"><div class="panel" id="cartPanel"></div></div>
-<div class="sheet" id="loginSheet"><div class="panel" id="loginPanel"></div></div>
+<div class="sr"><input id="sr" type="search" oninput="s=this.value;list()"></div>
+<main><div class="tiles" id="tiles"></div><div id="list"></div></main>
+<div class="bar"><button id="cb" onclick="cartUI()"></button></div>
+<div class="sh" id="sh"><div class="pn" id="pn"></div></div>
 <script>
 const T={
-en:{h1:"Go bananas. We’ll bring it.",sub:"Delivered by bike rider in Karachi",all:"All",milk:"Fresh milk",food:"Food",bakery:"Bakery & milk",mart:"Mart",add:"Add",cart:"View cart",empty:"Your cart is empty. Add something to start.",total:"Total",order:"Place order",login:"Sign in to order",lsub:"You can browse freely. To order, we need your phone, Gmail and a PIN.",phone:"Phone number",gmail:"Gmail address",pin:"4-digit PIN",go:"Continue",close:"Close",ephone:"Enter a valid phone number (10–13 digits).",egmail:"Enter a Gmail address ending in @gmail.com.",epin:"PIN must be exactly 4 digits.",hi:"Signed in:",done:"Order placed",donesub:"A bike rider will bring your order. Map tracking comes in the next version.",fresh:"Fresh today",rs:"PKR",soon:"Price soon",sendc:"Send code",verify:"Verify your number",sentto:"A 4-digit code is sent to",demo:"Demo mode, no SMS yet. Your code:",code:"Enter code",changeph:"Change number",ecode:"Wrong code. Try again.",house:"House or flat number",street:"Street and block",lmk:"Nearby landmark (optional)",note:"Note for the rider (optional)",locT:"Delivery location",locNote:"We deliver only in Karachi, from North Nazimabad and Gulshan up to Defence.",area:"Area",pickArea:"Choose your area",landmark:"Street, house no. and nearby landmark",eloc:"Choose an area and enter house number and street.",payt:"Choose how to pay",card:"Debit or credit card",cod:"Cash on delivery",payb:"Pay and place order",paynote:"Demo only: no money is taken yet."},
-hi:{h1:"ताज़ा दूध और खाना, आपके दरवाज़े तक",sub:"बाइक राइडर से डिलीवरी",all:"सब",milk:"ताज़ा दूध",food:"खाना",bakery:"बेकरी",add:"जोड़ें",cart:"कार्ट देखें",empty:"आपका कार्ट खाली है। कुछ जोड़कर शुरू करें।",total:"कुल",order:"ऑर्डर करें",login:"ऑर्डर के लिए साइन इन करें",lsub:"आप बिना साइन इन के देख सकते हैं। ऑर्डर के लिए फ़ोन नंबर, Gmail और पिन चाहिए।",phone:"फ़ोन नंबर",gmail:"Gmail पता",pin:"4 अंकों का पिन",go:"आगे बढ़ें",close:"बंद करें",ephone:"सही फ़ोन नंबर डालें (10 से 13 अंक)।",egmail:"@gmail.com वाला Gmail पता डालें।",epin:"पिन ठीक 4 अंकों का होना चाहिए।",hi:"साइन इन:",done:"ऑर्डर हो गया",donesub:"बाइक राइडर आपका ऑर्डर लेकर आएगा। मैप ट्रैकिंग अगले वर्ज़न में आएगी।",fresh:"आज का ताज़ा",rs:"रु."},
-ur:{h1:"بس آرڈر کریں، گوریلا خود لے آئے گا",sub:"کراچی میں بائیک رائیڈر سے ڈیلیوری",all:"سب",milk:"تازہ دودھ",food:"کھانا",bakery:"بیکری اور دودھ",mart:"مارٹ",add:"شامل کریں",cart:"کارٹ دیکھیں",empty:"آپ کا کارٹ خالی ہے۔ کچھ شامل کر کے شروع کریں۔",total:"کل",order:"آرڈر کریں",login:"آرڈر کے لیے سائن اِن کریں",lsub:"آپ بغیر سائن اِن کے دیکھ سکتے ہیں۔ آرڈر کے لیے فون نمبر، Gmail اور پن درکار ہے۔",phone:"فون نمبر",gmail:"Gmail ایڈریس",pin:"4 ہندسوں کا پن",go:"آگے بڑھیں",close:"بند کریں",ephone:"درست فون نمبر درج کریں (10 سے 13 ہندسے)۔",egmail:"@gmail.com والا Gmail ایڈریس درج کریں۔",epin:"پن بالکل 4 ہندسوں کا ہونا چاہیے۔",hi:"سائن اِن:",done:"آرڈر ہو گیا",donesub:"بائیک رائیڈر آپ کا آرڈر لے کر آئے گا۔ میپ ٹریکنگ اگلے ورژن میں آئے گی۔",fresh:"آج کا تازہ",rs:"PKR",soon:"قیمت جلد",sendc:"کوڈ بھیجیں",verify:"اپنا نمبر تصدیق کریں",sentto:"4 ہندسوں کا کوڈ بھیجا گیا",demo:"ڈیمو موڈ، ابھی SMS نہیں۔ آپ کا کوڈ:",code:"کوڈ درج کریں",changeph:"نمبر بدلیں",ecode:"کوڈ غلط ہے۔ دوبارہ کوشش کریں۔",house:"مکان یا فلیٹ نمبر",street:"گلی اور بلاک",lmk:"قریبی نشانی (اختیاری)",note:"رائیڈر کے لیے ہدایت (اختیاری)",locT:"ڈیلیوری کی جگہ",locNote:"ہم صرف کراچی میں ڈیلیوری کرتے ہیں، نارتھ ناظم آباد اور گلشن سے ڈیفنس تک۔",area:"علاقہ",pickArea:"اپنا علاقہ چنیں",landmark:"گلی، مکان نمبر اور قریبی نشانی",eloc:"علاقہ چنیں اور مکان نمبر و گلی لکھیں۔",payt:"ادائیگی کا طریقہ چنیں",card:"ڈیبٹ یا کریڈٹ کارڈ",cod:"ڈیلیوری پر نقد",payb:"ادا کریں اور آرڈر کریں",paynote:"صرف ڈیمو: ابھی کوئی رقم نہیں کٹے گی۔"}
+en:{h1:"Go bananas. We’ll bring it.",sub:"Restaurants, dairy, bakery and mart. Bike delivery across Karachi.",search:"Search milk, pizza, sugar…",r:"Restaurants",d:"Dairy",b:"Bakery",m:"Mart",more:"See all",add:"Add",cart:"View cart",empty:"Your cart is empty. Add something to start.",order:"Place order",login:"Sign in to order",lsub:"Browse freely. To order, we verify your phone, then ask for Gmail and a PIN.",phone:"Phone number",sendc:"Send code",verify:"Verify your number",sentto:"A 4-digit code is sent to",demo:"Demo mode, no SMS yet. Your code:",code:"Enter code",changeph:"Change number",ecode:"Wrong code. Try again.",gmail:"Gmail address",pin:"4-digit PIN",go:"Continue",close:"Close",ephone:"Enter a valid phone number (10–13 digits).",egmail:"Enter a Gmail address ending in @gmail.com.",epin:"PIN must be exactly 4 digits.",locT:"Delivery location",locNote:"We deliver only in Karachi, from North Nazimabad and Gulshan up to Defence.",area:"Area",pickArea:"Choose your area",house:"House or flat number",street:"Street and block",lmk:"Nearby landmark (optional)",note:"Note for the rider (optional)",eloc:"Choose an area and enter house number and street.",payt:"Choose how to pay",card:"Debit or credit card",cod:"Cash on delivery",payb:"Pay and place order",paynote:"Demo only: no money is taken yet.",done:"Order placed",donesub:"A bike rider will bring your order. Map tracking comes in the next version.",fresh:"Fresh",soon:"Price soon",setloc:"Set delivery location",useloc:"Use my current location",nomap:"The map can’t load here. Type your full address instead.",pinok:"Pin placed inside our Karachi delivery area.",pinout:"This pin is outside our Karachi delivery area (North Nazimabad and Gulshan up to Defence).",nogps:"Couldn’t get your location. Tap the map instead.",epin2:"Tap the map to drop your pin.",tapmap:"Tap the map to drop your pin."},
+ur:{h1:"بس آرڈر کریں، گوریلا خود لے آئے گا",sub:"ریسٹورنٹس، ڈیری، بیکری اور مارٹ۔ کراچی بھر میں بائیک ڈیلیوری۔",search:"دودھ، پیزا، چینی تلاش کریں…",r:"ریسٹورنٹس",d:"ڈیری",b:"بیکری",m:"مارٹ",more:"سب دیکھیں",add:"شامل کریں",cart:"کارٹ دیکھیں",empty:"آپ کا کارٹ خالی ہے۔ کچھ شامل کر کے شروع کریں۔",order:"آرڈر کریں",login:"آرڈر کے لیے سائن اِن کریں",lsub:"آپ آزادی سے دیکھ سکتے ہیں۔ آرڈر کے لیے فون کی تصدیق ہوگی، پھر Gmail اور پن۔",phone:"فون نمبر",sendc:"کوڈ بھیجیں",verify:"اپنا نمبر تصدیق کریں",sentto:"4 ہندسوں کا کوڈ بھیجا گیا",demo:"ڈیمو موڈ، ابھی SMS نہیں۔ آپ کا کوڈ:",code:"کوڈ درج کریں",changeph:"نمبر بدلیں",ecode:"کوڈ غلط ہے۔ دوبارہ کوشش کریں۔",gmail:"Gmail ایڈریس",pin:"4 ہندسوں کا پن",go:"آگے بڑھیں",close:"بند کریں",ephone:"درست فون نمبر درج کریں (10 سے 13 ہندسے)۔",egmail:"@gmail.com والا Gmail ایڈریس درج کریں۔",epin:"پن بالکل 4 ہندسوں کا ہونا چاہیے۔",locT:"ڈیلیوری کی جگہ",locNote:"ہم صرف کراچی میں ڈیلیوری کرتے ہیں، نارتھ ناظم آباد اور گلشن سے ڈیفنس تک۔",area:"علاقہ",pickArea:"اپنا علاقہ چنیں",house:"مکان یا فلیٹ نمبر",street:"گلی اور بلاک",lmk:"قریبی نشانی (اختیاری)",note:"رائیڈر کے لیے ہدایت (اختیاری)",eloc:"علاقہ چنیں اور مکان نمبر و گلی لکھیں۔",payt:"ادائیگی کا طریقہ چنیں",card:"ڈیبٹ یا کریڈٹ کارڈ",cod:"ڈیلیوری پر نقد",payb:"ادا کریں اور آرڈر کریں",paynote:"صرف ڈیمو: ابھی کوئی رقم نہیں کٹے گی۔",done:"آرڈر ہو گیا",donesub:"بائیک رائیڈر آپ کا آرڈر لے کر آئے گا۔ میپ ٹریکنگ اگلے ورژن میں آئے گی۔",fresh:"تازہ",soon:"قیمت جلد",setloc:"ڈیلیوری کی جگہ چنیں",useloc:"میری موجودہ جگہ استعمال کریں",nomap:"یہاں میپ نہیں کھل سکتا۔ اپنا پورا پتہ لکھیں۔",pinok:"پن ہمارے کراچی کے ڈیلیوری ایریا میں ہے۔",pinout:"یہ پن ہمارے کراچی کے ڈیلیوری ایریا سے باہر ہے۔",nogps:"آپ کی جگہ نہیں مل سکی۔ میپ پر ٹیپ کریں۔",epin2:"میپ پر ٹیپ کر کے پن لگائیں۔",tapmap:"میپ پر ٹیپ کر کے پن لگائیں۔"}
 };
-const P_OLD=[
-{e:"🥛",c:"milk",p:220,n:{en:"Fresh milk, 1 L",hi:"ताज़ा दूध, 1 लीटर",ur:"تازہ دودھ، 1 لیٹر"},f:1},
-{e:"🥛",c:"milk",p:120,n:{en:"Fresh milk, 500 ml",hi:"ताज़ा दूध, 500 मि.ली.",ur:"تازہ دودھ، 500 ملی لیٹر"},f:1},
-{e:"🍶",c:"milk",p:160,n:{en:"Yogurt, 500 g",hi:"दही, 500 ग्राम",ur:"دہی، 500 گرام"},f:1},
-{e:"🧈",c:"milk",p:450,n:{en:"Butter, 200 g",hi:"मक्खन, 200 ग्राम",ur:"مکھن، 200 گرام"}},
-{e:"🍛",c:"food",p:380,n:{en:"Chicken biryani",hi:"चिकन बिरयानी",ur:"چکن بریانی"}},
-{e:"🍔",c:"food",p:350,n:{en:"Zinger burger",hi:"ज़िंगर बर्गर",ur:"زنگر برگر"}},
-{e:"🌯",c:"food",p:260,n:{en:"Paratha roll",hi:"पराठा रोल",ur:"پراٹھا رول"}},
-{e:"🍞",c:"bakery",p:140,n:{en:"Fresh bread",hi:"ताज़ा ब्रेड",ur:"تازہ ڈبل روٹی"}}
-];
+const C=[["r","🍕","#FFE3C7"],["d","🥛","#D8EEFF"],["b","🥐","#FFEFC2"],["m","🛒","#DDF4E4"]];
+const G={r:"linear-gradient(135deg,#FFD9B0,#FF9F5A)",d:"linear-gradient(135deg,#D3EDFF,#8FCBF2)",b:"linear-gradient(135deg,#FFEBB0,#F2BB3F)",m:"linear-gradient(135deg,#D2F0DC,#7CCFA0)"};
+// [image name, emoji, section, English, Urdu, max qty (optional), unit (optional), fresh flag]
 const P=[
-{e:"🥛",c:"bakery",p:null,max:10,unit:"L",n:{en:"Fresh milk, per litre",ur:"تازہ دودھ، فی لیٹر"},f:1},
-{e:"🍞",c:"bakery",p:null,n:{en:"Fresh bread",ur:"تازہ ڈبل روٹی"}},
-{e:"🍪",c:"bakery",p:null,n:{en:"Biscuits",ur:"بسکٹ"}},
-{e:"🫓",c:"bakery",p:null,n:{en:"Papad",ur:"پاپڑ"}},
-{e:"🥖",c:"bakery",p:null,n:{en:"Rusk",ur:"رس"}},
-{e:"🥯",c:"bakery",p:null,n:{en:"Buns",ur:"بن"}},
-{e:"🍰",c:"bakery",p:null,n:{en:"Cake slice",ur:"کیک"}},
-{e:"🍛",c:"food",p:null,n:{en:"Chicken biryani",ur:"چکن بریانی"}},
-{e:"🍔",c:"food",p:null,n:{en:"Zinger burger",ur:"زنگر برگر"}},
-{e:"🌯",c:"food",p:null,n:{en:"Paratha roll",ur:"پراٹھا رول"}},
-{e:"🍕",c:"food",p:null,n:{en:"Pizza",ur:"پیزا"}},
-{e:"🍟",c:"food",p:null,n:{en:"French fries",ur:"فرینچ فرائز"}},
-{e:"🥙",c:"food",p:null,n:{en:"Shawarma",ur:"شاورما"}},
-{e:"🍬",c:"mart",p:null,max:10,unit:"kg",n:{en:"Sugar, per kg",ur:"چینی، فی کلو"}},
-{e:"🌾",c:"mart",p:null,max:10,unit:"kg",n:{en:"Flour (atta), per kg",ur:"آٹا، فی کلو"}},
-{e:"🍚",c:"mart",p:null,max:10,unit:"kg",n:{en:"Rice, per kg",ur:"چاول، فی کلو"}},
-{e:"🫘",c:"mart",p:null,max:10,unit:"kg",n:{en:"Lentils (daal), per kg",ur:"دال، فی کلو"}},
-{e:"🧂",c:"mart",p:null,max:10,unit:"kg",n:{en:"Salt, per kg",ur:"نمک، فی کلو"}},
-{e:"🧴",c:"mart",p:null,max:10,unit:"L",n:{en:"Cooking oil, per litre",ur:"کوکنگ آئل، فی لیٹر"}},
-{e:"🍵",c:"mart",p:null,max:10,unit:"pack",n:{en:"Tea, per pack",ur:"چائے، فی پیکٹ"}},
-{e:"🥚",c:"mart",p:null,max:10,unit:"dozen",n:{en:"Eggs, per dozen",ur:"انڈے، فی درجن"}}
+["pizza","🍕","r","Pizza","پیزا"],["burger","🍔","r","Zinger burger","زنگر برگر"],["biryani","🍛","r","Chicken biryani","چکن بریانی"],["shawarma","🥙","r","Shawarma","شاورما"],["roll","🌯","r","Paratha roll","پراٹھا رول"],["fries","🍟","r","French fries","فرنچ فرائز"],
+["milk","🥛","d","Fresh milk, per litre","تازہ دودھ، فی لیٹر",10,"L",1],["yogurt","🍶","d","Yogurt, 500 g","دہی، 500 گرام",0,"",1],["butter","🧈","d","Butter, 200 g","مکھن، 200 گرام"],["cheese","🧀","d","Cheese slices","چیز سلائس"],["cream","🍦","d","Fresh cream","تازہ کریم",0,"",1],
+["bread","🍞","b","Fresh bread","تازہ ڈبل روٹی",0,"",1],["biscuits","🍪","b","Biscuits","بسکٹ"],["papad","🫓","b","Papad","پاپڑ"],["rusk","🥖","b","Rusk","رس"],["buns","🥯","b","Buns","بن",0,"",1],["cake","🍰","b","Cake slice","کیک"],
+["sugar","🍬","m","Sugar, per kg","چینی، فی کلو",10,"kg"],["flour","🌾","m","Flour (atta), per kg","آٹا، فی کلو",10,"kg"],["rice","🍚","m","Rice, per kg","چاول، فی کلو",10,"kg"],["daal","🫘","m","Lentils (daal), per kg","دال، فی کلو",10,"kg"],["salt","🧂","m","Salt, per kg","نمک، فی کلو",10,"kg"],["oil","🧴","m","Cooking oil, per litre","کوکنگ آئل، فی لیٹر",10,"L"],["tea","🍵","m","Tea, per pack","چائے، فی پیکٹ",10,"pack"],["eggs","🥚","m","Eggs, per dozen","انڈے، فی درجن",10,"dozen"]
 ];
-let L="en",cat="all",cart={},user=null,loc={};
-const $=id=>document.getElementById(id),t=k=>T[L][k];
-const total=()=>P.reduce((s,x,i)=>s+(cart[i]||0)*x.p,0),count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
-function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l==="ur"?"rtl":"ltr";render()}
+const AREAS=["North Nazimabad","Nazimabad","Federal B Area","Gulshan-e-Iqbal","Gulistan-e-Jauhar","Bahadurabad","PECHS","Tariq Road","Saddar","Clifton","DHA (Defence)"];
+let LG="en",cat="all",s="",cart={},user=null,loc={},otp="",ph="",fromCheckout=false,map=null,pin=null,mapOk=true,pt=null;
+const $=id=>document.getElementById(id),t=k=>T[LG][k],nm=x=>LG==="ur"?x[4]:x[3];
+const esc=v=>String(v||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function setLang(l){LG=l;document.documentElement.lang=l;document.documentElement.dir=l==="ur"?"rtl":"ltr";render()}
 function render(){
- $("lang").innerHTML=[["en","English"],["ur","اردو"]].map(([k,n])=>`<button aria-pressed="${k===L}" onclick="setLang('${k}')">${n}</button>`).join("");
- $("h1").textContent=t("h1");$("sub").textContent=t("sub");
- $("who").textContent=user?`${t("hi")} ${user.phone}`:"";
- $("chips").innerHTML=[["all","🏠"],["food","🍕"],["bakery","🥐"],["mart","🛒"]].map(([k,ic])=>`<button aria-pressed="${k===cat}" onclick="cat='${k}';render()"><span class="ic">${ic}</span>${t(k)}</button>`).join("");
- $("grid").innerHTML=P.map((x,i)=>x.c===cat||cat==="all"?`<div class="p"><div class="e" aria-hidden="true">${x.e}</div><b>${x.n[L]}</b>${x.f?`<span class="tag">${t("fresh")}</span>`:""}<div class="row"><span class="tag">${t("soon")}</span><div>${x.max?`<select id="q${i}" aria-label="L">${[...Array(x.max)].map((_,k)=>`<option>${k+1}</option>`).join("")}</select> <span class="tag">${x.unit}</span> `:""}<button class="add" onclick="add(${i},${x.max?`+$('q${i}').value`:1})">${t("add")}</button></div></div></div>`:"").join("");
- $("cartBtn").textContent=`${t("cart")} (${count()})`;
- renderCart();
+ $("lang").innerHTML=[["en","English"],["ur","اردو"]].map(([k,n])=>`<button aria-pressed="${k===LG}" onclick="setLang('${k}')">${n}</button>`).join("");
+ $("h1").textContent=t("h1");$("sub").textContent=t("sub");$("sr").placeholder=t("search");$("locb").textContent="📍 "+(loc.area?loc.area+", Karachi":t("setloc"));
+ $("tiles").innerHTML=C.map(([k,ic,bg])=>`<button class="tl" aria-pressed="${k===cat}" onclick="cat=cat==='${k}'?'all':'${k}';s='';$('sr').value='';render()"><i style="background:${bg}">${ic}</i>${t(k)}</button>`).join("");
+ $("cb").textContent=`${t("cart")} (${count()})`;
+ list();
 }
-function add(i,d){cart[i]=Math.min(P[i].max||99,Math.max(0,(cart[i]||0)+d));if(!cart[i])delete cart[i];render()}
-function renderCart(){
+function card(i){
+ const x=P[i];
+ return `<div class="c"><div class="im" style="background:${G[x[2]]}"><span aria-hidden="true">${x[1]}</span><img src="images/${x[0]}.jpg" alt="${esc(nm(x))}" loading="lazy" onerror="this.remove()">${x[7]?`<span class="bd">${t("fresh")}</span>`:""}</div><div class="cb"><b>${nm(x)}</b><span class="tag">${t("soon")}</span><div class="ft">${x[5]?`<span><select id="q${i}" aria-label="${x[6]}">${[...Array(x[5])].map((_,k)=>`<option>${k+1}</option>`).join("")}</select> <small>${x[6]}</small></span>`:"<span></span>"}<button class="add" onclick="add(${i},${x[5]?`+$('q${i}').value`:1})">${t("add")}</button></div></div></div>`;
+}
+function list(){
+ const ids=P.map((_,i)=>i);
+ let h="";
+ if(s){h=`<div class="gr">${ids.filter(i=>(P[i][3]+P[i][4]).toLowerCase().includes(s.toLowerCase())).map(card).join("")}</div>`}
+ else if(cat==="all"){h=C.map(([k,ic])=>`<div class="sec"><h2>${ic} ${t(k)}</h2><button class="more" onclick="cat='${k}';render()">${t("more")}</button></div><div class="row">${ids.filter(i=>P[i][2]===k).map(card).join("")}</div>`).join("")}
+ else{h=`<div class="sec"><h2>${C.find(c=>c[0]===cat)[1]} ${t(cat)}</h2></div><div class="gr">${ids.filter(i=>P[i][2]===cat).map(card).join("")}</div>`}
+ $("list").innerHTML=h;
+}
+function add(i,d){cart[i]=Math.min(P[i][5]||99,Math.max(0,(cart[i]||0)+d));if(!cart[i])delete cart[i];$("cb").textContent=`${t("cart")} (${count()})`;if($("sh").classList.contains("on")&&$("pn").dataset.step==="cart")cartUI()}
+function show(h,st){$("pn").innerHTML=h+`<button class="ghost" onclick="hide()">${t("close")}</button>`;$("pn").dataset.step=st||"";$("sh").classList.add("on")}
+function hide(){$("sh").classList.remove("on")}
+function cartUI(){
  const ids=Object.keys(cart);
- $("cartPanel").innerHTML=`<h2>${t("cart")}</h2>`+(ids.length?ids.map(i=>`<div class="line"><span>${P[i].e} ${P[i].n[L]}</span><span class="q"><button onclick="add(${i},-1)" aria-label="-">−</button><span>${cart[i]}</span><button onclick="add(${i},1)" aria-label="+">+</button></span></div>`).join("")+`<button class="cta" onclick="checkout()">${t("order")}</button>`:`<p>${t("empty")}</p>`)+`<button class="ghost" onclick="show('cartSheet',0)">${t("close")}</button>`;
+ show(`<h2>${t("cart")}</h2>`+(ids.length?ids.map(i=>`<div class="ln"><span>${P[i][1]} ${nm(P[i])}</span><span class="q"><button onclick="add(${i},-1)" aria-label="-">−</button><span>${cart[i]}</span><button onclick="add(${i},1)" aria-label="+">+</button></span></div>`).join("")+`<button class="cta" onclick="checkout()">${t("order")}</button>`:`<p>${t("empty")}</p>`),"cart");
 }
-function show(id,on){$(id).classList.toggle("on",!!on)}
-$("cartBtn").onclick=()=>show("cartSheet",1);
-function checkout(){if(!count())return;if(!user){loginUI();show("cartSheet",0);show("loginSheet",1)}else locUI()}
-function locUI_old(){
- const A=["North Nazimabad","Nazimabad","Federal B Area","Gulshan-e-Iqbal","Gulistan-e-Jauhar","Bahadurabad","PECHS","Tariq Road","Saddar","Clifton","DHA (Defence)"];
- const lm=(loc.lm||"").replace(/"/g,"&quot;");
- $("cartPanel").innerHTML=`<h2>${t("locT")}</h2><p class="tag">${t("locNote")}</p><label for="ar">${t("area")}</label><select id="ar" style="width:100%;padding:8px"><option value="">${t("pickArea")}</option>${A.map(a=>`<option${loc.area===a?" selected":""}>${a}</option>`).join("")}</select><label for="lm">${t("landmark")}</label><input id="lm" value="${lm}"><p class="err" id="lerr" role="alert"></p><button class="cta" onclick="saveLoc()">${t("go")}</button><button class="ghost" onclick="show('cartSheet',0)">${t("close")}</button>`;
- show("cartSheet",1);
-}
-function saveLoc_old(){const a=$("ar").value,l=$("lm").value.trim();if(!a||!l){$("lerr").textContent=t("eloc");return}loc={area:a,lm:l};payUI()}
-let otp="",ph="";
-function loginUI(){
- $("loginPanel").innerHTML=`<h2>${t("login")}</h2><p class="tag">${t("lsub")}</p><label for="ph">${t("phone")}</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="03XX XXXXXXX"><p class="err" id="err" role="alert"></p><button class="cta" onclick="sendCode()">${t("sendc")}</button><button class="ghost" onclick="show('loginSheet',0)">${t("close")}</button>`;
-}
+function checkout(){if(!count())return;fromCheckout=true;if(!user)phoneUI();else if(!loc.area)locUI();else payUI()}
+function phoneUI(){show(`<h2>${t("login")}</h2><p class="tag">${t("lsub")}</p><label for="ph">${t("phone")}</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="03XX XXXXXXX"><p class="err" id="err" role="alert"></p><button class="cta" onclick="sendCode()">${t("sendc")}</button>`)}
 function sendCode(){
  const v=$("ph").value.replace(/[\s-]/g,"");
  if(!/^\+?\d{10,13}$/.test(v)){$("err").textContent=t("ephone");return}
  ph=v;otp=String(1000+Math.floor(Math.random()*9000));
- $("loginPanel").innerHTML=`<h2>${t("verify")}</h2><p class="tag">${t("sentto")} ${ph}</p><p><b>${t("demo")} ${otp}</b></p><label for="cd">${t("code")}</label><input id="cd" inputmode="numeric" maxlength="4" autocomplete="one-time-code" dir="ltr"><p class="err" id="err" role="alert"></p><button class="cta" onclick="checkCode()">${t("go")}</button><button class="ghost" onclick="loginUI()">${t("changeph")}</button>`;
+ show(`<h2>${t("verify")}</h2><p class="tag">${t("sentto")} ${esc(ph)}</p><p><b>${t("demo")} ${otp}</b></p><label for="cd">${t("code")}</label><input id="cd" inputmode="numeric" maxlength="4" autocomplete="one-time-code" dir="ltr"><p class="err" id="err" role="alert"></p><button class="cta" onclick="checkCode()">${t("go")}</button><button class="ghost" onclick="phoneUI()">${t("changeph")}</button>`);
 }
 function checkCode(){
  if($("cd").value.trim()!==otp){$("err").textContent=t("ecode");return}
- $("loginPanel").innerHTML=`<h2>${t("login")}</h2><label for="gm">${t("gmail")}</label><input id="gm" type="email" autocomplete="email" dir="ltr"><label for="pn">${t("pin")}</label><input id="pn" type="password" inputmode="numeric" maxlength="4" dir="ltr"><p class="err" id="err" role="alert"></p><button class="cta" onclick="finishLogin()">${t("go")}</button>`;
+ show(`<h2>${t("login")}</h2><label for="gm">${t("gmail")}</label><input id="gm" type="email" autocomplete="email" dir="ltr"><label for="pn2">${t("pin")}</label><input id="pn2" type="password" inputmode="numeric" maxlength="4" dir="ltr"><p class="err" id="err" role="alert"></p><button class="cta" onclick="finishLogin()">${t("go")}</button>`);
 }
 function finishLogin(){
- const gm=$("gm").value.trim().toLowerCase(),pn=$("pn").value;
+ const gm=$("gm").value.trim().toLowerCase(),pn=$("pn2").value;
  const e=!/^[a-z0-9._%+-]+@gmail\.com$/.test(gm)?"egmail":!/^\d{4}$/.test(pn)?"epin":"";
  if(e){$("err").textContent=t(e);return}
- user={phone:ph,gmail:gm};show("loginSheet",0);render();locUI();
+ user={phone:ph,gmail:gm};loc.area?payUI():locUI();
 }
+function locUI_old(){
+ const f=(id,k,lb)=>`<label for="${id}">${t(lb)}</label><input id="${id}" value="${esc(loc[k])}">`;
+ show(`<h2>${t("locT")}</h2><p class="tag">${t("locNote")}</p><label for="ar">${t("area")}</label><select id="ar" style="width:100%;padding:9px"><option value="">${t("pickArea")}</option>${AREAS.map(a=>`<option${loc.area===a?" selected":""}>${a}</option>`).join("")}</select>${f("hs","house","house")}${f("st","street","street")}${f("lm","lm","lmk")}${f("nt","note","note")}<p class="err" id="err" role="alert"></p><button class="cta" onclick="saveLoc()">${t("go")}</button>`);
+}
+function saveLoc_old(){
+ const g=i=>$(i).value.trim(),a=$("ar").value;
+ if(!a||!g("hs")||!g("st")){$("err").textContent=t("eloc");return}
+ loc={area:a,house:g("hs"),street:g("st"),lm:g("lm"),note:g("nt")};payUI();
+}
+const inK=(a,b)=>a>=24.78&&a<=25.03&&b>=66.97&&b<=67.18;
 function locUI(){
- const A=["North Nazimabad","Nazimabad","Federal B Area","Gulshan-e-Iqbal","Gulistan-e-Jauhar","Bahadurabad","PECHS","Tariq Road","Saddar","Clifton","DHA (Defence)"];
- const v=k=>(loc[k]||"").replace(/"/g,"&quot;");
- const f=(id,k,lb)=>`<label for="${id}">${t(lb)}</label><input id="${id}" value="${v(k)}">`;
- $("cartPanel").innerHTML=`<h2>${t("locT")}</h2><p class="tag">${t("locNote")}</p><label for="ar">${t("area")}</label><select id="ar" style="width:100%;padding:8px"><option value="">${t("pickArea")}</option>${A.map(a=>`<option${loc.area===a?" selected":""}>${a}</option>`).join("")}</select>${f("hs","house","house")}${f("st","street","street")}${f("lm","lm","lmk")}${f("nt","note","note")}<p class="err" id="lerr" role="alert"></p><button class="cta" onclick="saveLoc()">${t("go")}</button><button class="ghost" onclick="show('cartSheet',0)">${t("close")}</button>`;
- show("cartSheet",1);
+ map=null;pin=null;mapOk=true;pt=loc.lat?{lat:loc.lat,lng:loc.lng}:null;
+ const f=(id,k,lb)=>`<label for="${id}">${t(lb)}</label><input id="${id}" value="${esc(loc[k])}">`;
+ show(`<h2>${t("locT")}</h2><p class="tag">${t("locNote")}</p><div id="map" style="height:210px;border-radius:16px;margin-top:8px;background:var(--bg)"></div><button class="ghost" onclick="locate()">📍 ${t("useloc")}</button><p class="tag" id="mapnote">${t("tapmap")}</p><label for="ar">${t("area")}</label><select id="ar" style="width:100%;padding:9px"><option value="">${t("pickArea")}</option>${AREAS.map(a=>`<option${loc.area===a?" selected":""}>${a}</option>`).join("")}</select>${f("hs","house","house")}${f("st","street","street")}${f("lm","lm","lmk")}${f("nt","note","note")}<p class="err" id="err" role="alert"></p><button class="cta" onclick="saveLoc()">${t("go")}</button>`);
+ setTimeout(initMap,50);
+}
+function initMap(){
+ const el=$("map");if(!el)return;
+ const LF=window.L;
+ if(!LF){mapOk=false;$("mapnote").textContent=t("nomap");return}
+ map=LF.map(el,{maxBounds:[[24.70,66.90],[25.15,67.30]],minZoom:10}).setView(pt?[pt.lat,pt.lng]:[24.9,67.07],pt?16:12);
+ const tl=LF.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+ tl.on("tileerror",()=>{mapOk=false;$("mapnote").textContent=t("nomap")});
+ map.on("click",e=>setPin(e.latlng.lat,e.latlng.lng));
+ if(pt)setPin(pt.lat,pt.lng);
+}
+function setPin(la,ln){
+ pt={lat:la,lng:ln};
+ if(map){if(pin)pin.setLatLng([la,ln]);else pin=window.L.circleMarker([la,ln],{radius:10,color:"#fff",weight:3,fillColor:"#FF8A1F",fillOpacity:1}).addTo(map);map.setView([la,ln],16)}
+ $("mapnote").textContent=inK(la,ln)?t("pinok"):t("pinout");
+}
+function locate(){
+ if(!navigator.geolocation){$("mapnote").textContent=t("nogps");return}
+ navigator.geolocation.getCurrentPosition(p=>setPin(p.coords.latitude,p.coords.longitude),()=>{$("mapnote").textContent=t("nogps")});
 }
 function saveLoc(){
  const g=i=>$(i).value.trim(),a=$("ar").value;
- if(!a||!g("hs")||!g("st")){$("lerr").textContent=t("eloc");return}
- loc={area:a,house:g("hs"),street:g("st"),lm:g("lm"),note:g("nt")};payUI();
+ if(!a||!g("hs")||!g("st")){$("err").textContent=t("eloc");return}
+ if(pt&&!inK(pt.lat,pt.lng)){$("err").textContent=t("pinout");return}
+ if(!pt&&mapOk){$("err").textContent=t("epin2");return}
+ loc={area:a,house:g("hs"),street:g("st"),lm:g("lm"),note:g("nt"),lat:pt?pt.lat:null,lng:pt?pt.lng:null};
+ render();
+ if(fromCheckout&&user)payUI();else hide();
 }
 function payUI(){
- const o=[["JazzCash"],["Easypaisa"],[t("card")],[t("cod")]];
- $("cartPanel").innerHTML=`<h2>${t("payt")}</h2>`+o.map(([n],j)=>`<label><input type="radio" name="pm" ${j?"":"checked"} style="width:auto"> ${n}</label>`).join("")+`<p class="tag">${t("paynote")}</p><button class="cta" onclick="done()">${t("payb")}</button><button class="ghost" onclick="show('cartSheet',0)">${t("close")}</button>`;
- show("cartSheet",1);
+ show(`<h2>${t("payt")}</h2>`+["JazzCash","Easypaisa",t("card"),t("cod")].map((n,j)=>`<label><input type="radio" name="pm" ${j?"":"checked"} style="width:auto"> ${n}</label>`).join("")+`<p class="tag">${t("paynote")}</p><button class="cta" onclick="done()">${t("payb")}</button>`);
 }
-function loginUI_old(){
- $("loginPanel").innerHTML=`<h2>${t("login")}</h2><p class="sub" style="color:var(--mut)">${t("lsub")}</p>
- <label for="ph">${t("phone")}</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr">
- <label for="gm">${t("gmail")}</label><input id="gm" type="email" autocomplete="email" dir="ltr">
- <label for="pn">${t("pin")}</label><input id="pn" type="password" inputmode="numeric" maxlength="4" autocomplete="one-time-code" dir="ltr">
- <p class="err" id="err" role="alert"></p><button class="cta" onclick="doLogin()">${t("go")}</button><button class="ghost" onclick="show('loginSheet',0)">${t("close")}</button>`;
-}
-function doLogin_old(){
- const ph=$("ph").value.replace(/[\s-]/g,""),gm=$("gm").value.trim().toLowerCase(),pn=$("pn").value;
- const e=!/^\+?\d{10,13}$/.test(ph)?"ephone":!/^[a-z0-9._%+-]+@gmail\.com$/.test(gm)?"egmail":!/^\d{4}$/.test(pn)?"epin":"";
- if(e){$("err").textContent=t(e);return}
- user={phone:ph,gmail:gm};show("loginSheet",0);render();locUI();
-}
-function done(){
- cart={};render();
- $("cartPanel").innerHTML=`<h2>${t("done")} ✅</h2><p>${t("donesub")}</p><button class="cta" onclick="show('cartSheet',0)">${t("close")}</button>`;
- show("cartSheet",1);
-}
+function done(){cart={};render();show(`<h2>${t("done")} ✅</h2><p>${t("donesub")}</p>`)}
 render();
 </script>
 </body>
